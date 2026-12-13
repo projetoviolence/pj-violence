@@ -1,7 +1,9 @@
+# VIOLENCE - correção de domínio v2 (rota /.well-known/openai-apps-challenge)
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
 import json
+import os
 from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
 from starlette.applications import Starlette
@@ -30,6 +32,13 @@ async def pagina(request):
     nome = nomes[request.url.path]
     return Response(PAGINAS[nome], media_type="text/css" if nome.endswith(".css") else "text/html", headers={"X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "Content-Security-Policy": "default-src 'self'; style-src 'self'; frame-ancestors 'none'"})
 
+async def openai_challenge(request):
+    token = os.environ.get("OPENAI_APPS_CHALLENGE")
+    headers = {"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"}
+    if not token:
+        return Response("OPENAI_APPS_CHALLENGE nao configurado", status_code=503, media_type="text/plain", headers=headers)
+    return Response(token, media_type="text/plain", headers=headers)
+
 async def health(request):
     return JSONResponse({"status": "ok"})
 
@@ -38,4 +47,9 @@ async def lifespan(app):
     async with mcp.session_manager.run():
         yield
 
-app = Starlette(routes=[*[Route(path, pagina) for path in ["/", "/suporte", "/privacidade", "/termos", "/style.css"]], Route("/health", health), Mount("/", app=mcp.streamable_http_app())], lifespan=lifespan)
+app = Starlette(routes=[
+    Route("/.well-known/openai-apps-challenge", openai_challenge),
+    *[Route(path, pagina) for path in ["/", "/suporte", "/privacidade", "/termos", "/style.css"]],
+    Route("/health", health),
+    Mount("/", app=mcp.streamable_http_app()),
+], lifespan=lifespan)
