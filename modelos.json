@@ -1,0 +1,70 @@
+{
+  "termo_de_declaracao": {
+    "titulo": "Termo de declaração",
+    "modelo": "[IDENTIFICAÇÃO AUTORIZADA]\nQUE [fato narrado pelo próprio declarante]; QUE [fato subsequente]; QUE [informação complementar]. E não mais disse.",
+    "conferencia": [
+      "Cláusulas iniciadas por QUE",
+      "Perspectiva individual",
+      "Atribuição correta do relato",
+      "Fecho obrigatório"
+    ]
+  },
+  "dinamica_dos_fatos": {
+    "titulo": "Dinâmica dos fatos",
+    "modelo": "Em [data/horário informados], [fonte] relatou que [fato]. Na sequência, [fato subsequente informado]. [Encaminhamento efetivamente informado].",
+    "conferencia": [
+      "Terceira pessoa",
+      "Cronologia",
+      "Separação de alegação e constatação",
+      "Não presumir providências"
+    ]
+  },
+  "oficio": {
+    "titulo": "Ofício",
+    "modelo": "[ÓRGÃO / UNIDADE]\nOfício nº [número informado]\nAo(À) [destinatário]\nAssunto: [assunto]\nReferência: [referência]\n[Objeto e solicitação]\nAtenciosamente,\n[Identificação autorizada]",
+    "conferencia": [
+      "Destinatário",
+      "Objeto",
+      "Referência",
+      "Fecho"
+    ]
+  },
+  "informacao_policial": {
+    "titulo": "Informação policial",
+    "modelo": "1. Contexto: [contexto]\n2. Materiais examinados: [fontes]\n3. Constatações: [constatações documentadas]\n4. Pendências: [lacunas]\n5. Encaminhamento: [providência informada]",
+    "conferencia": [
+      "Identificar fontes",
+      "Não presumir autoria",
+      "Distinguir fatos de hipóteses",
+      "Revisão humana"
+    ]
+  },
+  "quesitos_periciais": {
+    "titulo": "Quesitos periciais",
+    "modelo": "Objeto: [objeto informado]\n1. Quais características foram constatadas?\n2. Qual método foi empregado?\n3. Quais limitações foram identificadas?\n[Quesitos adicionais pertinentes ao objeto.]",
+    "conferencia": [
+      "Perguntas neutras",
+      "Pertinência ao objeto",
+      "Não presumir resultado"
+    ]
+  },
+  "email_institucional": {
+    "titulo": "E-mail institucional",
+    "modelo": "Assunto: [assunto]\nPrezado(a) [destinatário],\n[Mensagem e solicitação]\nAtenciosamente,\n[Identificação autorizada]",
+    "conferencia": [
+      "Assunto",
+      "Clareza",
+      "Anexos apenas se informados"
+    ]
+  },
+  "revisao_documental": {
+    "titulo": "Revisão documental",
+    "modelo": "[Texto anonimizado para revisão no ChatGPT, não no servidor MCP.]\nObservações: [lacunas ou divergências, separadas da minuta].",
+    "conferencia": [
+      "Fidelidade ao original",
+      "Ortografia e coerência",
+      "Preservar fatos",
+      "Sinalizar lacunas"
+    ]
+  }
+}
