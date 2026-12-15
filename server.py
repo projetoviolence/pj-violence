@@ -27,6 +27,12 @@ def consultar_modelo(tipo: Tipo) -> dict:
     """Retorna modelo vazio e checklist do tipo escolhido. Não envie relatos, identificadores ou dados pessoais. Somente lê o catálogo local; não grava, transmite a terceiros nem altera dados."""
     return {**MODELOS[tipo], "aviso": "Minuta genérica. Adapte no ChatGPT apenas com dados autorizados e revisão humana."}
 
+# Integração opcional 3.1.0: somente demonstrações predefinidas.
+# Desabilitada por padrão; não recebe relatos ou arquivos do usuário.
+if os.environ.get("VIOLENCE_ENABLE_DEMO_V31") == "1":
+    from violence_demo_v31.adapter import registrar_demonstracao
+    registrar_demonstracao(mcp)
+
 async def pagina(request):
     nomes = {"/": "index.html", "/suporte": "suporte.html", "/privacidade": "privacidade.html", "/termos": "termos.html", "/style.css": "style.css"}
     nome = nomes[request.url.path]
