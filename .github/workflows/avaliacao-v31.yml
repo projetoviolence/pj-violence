@@ -1,7 +1,7 @@
 name: VIOLENCE 3.1 - Avaliacao
 on:
   push:
-    branches: [avaliacao-v31, correcao-mcp-v31]
+    branches: [avaliacao-v31, correcao-mcp-v31, v4-modelos-estruturais]
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,3 +20,5 @@ jobs:
       - run: python -c "import mcp, starlette, httpx"
       - run: python -m unittest discover -s violence_demo_v31/scripts -p test_motor_v3.py -v
       - run: python -m unittest -v test_adapter.py test_integracao_mcp.py
+
+      - run: python -m unittest -v test_estruturas_v4.py test_estruturas_http.py
