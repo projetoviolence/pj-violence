@@ -1,0 +1,257 @@
+{
+  "versao_catalogo": "3.0.0",
+  "aviso": "Modelos demonstrativos não oficiais; campos mínimos do protótipo, não exigências legais.",
+  "modelos": {
+    "termo_de_declaracao": {
+      "titulo": "Termo de declaração",
+      "versao": "1.0.0",
+      "campos_obrigatorios_demo": [
+        "fonte",
+        "texto"
+      ],
+      "campos_opcionais": [
+        "data",
+        "referencia"
+      ],
+      "modelo": "fonte: [fonte]\ntexto: [texto]\ndata: [data]\nreferencia: [referencia]",
+      "regra_formal": "fecho_termo"
+    },
+    "termo_complementar": {
+      "titulo": "Termo complementar",
+      "versao": "1.0.0",
+      "campos_obrigatorios_demo": [
+        "fonte",
+        "referencia_anterior",
+        "texto"
+      ],
+      "campos_opcionais": [
+        "data"
+      ],
+      "modelo": "fonte: [fonte]\nreferencia_anterior: [referencia_anterior]\ntexto: [texto]\ndata: [data]",
+      "regra_formal": "fecho_termo"
+    },
+    "dinamica_dos_fatos": {
+      "titulo": "Dinâmica dos fatos",
+      "versao": "1.0.0",
+      "campos_obrigatorios_demo": [
+        "fonte",
+        "texto"
+      ],
+      "campos_opcionais": [
+        "data",
+        "encaminhamento"
+      ],
+      "modelo": "fonte: [fonte]\ntexto: [texto]\ndata: [data]\nencaminhamento: [encaminhamento]",
+      "regra_formal": "nenhuma"
+    },
+    "relato_circunstanciado": {
+      "titulo": "Relato circunstanciado",
+      "versao": "1.0.0",
+      "campos_obrigatorios_demo": [
+        "fonte",
+        "texto"
+      ],
+      "campos_opcionais": [
+        "data",
+        "contexto"
+      ],
+      "modelo": "fonte: [fonte]\ntexto: [texto]\ndata: [data]\ncontexto: [contexto]",
+      "regra_formal": "nenhuma"
+    },
+    "oficio": {
+      "titulo": "Ofício",
+      "versao": "1.0.0",
+      "campos_obrigatorios_demo": [
+        "destinatario",
+        "assunto",
+        "texto"
+      ],
+      "campos_opcionais": [
+        "referencia",
+        "data",
+        "fecho"
+      ],
+      "modelo": "destinatario: [destinatario]\nassunto: [assunto]\ntexto: [texto]\nreferencia: [referencia]\ndata: [data]\nfecho: [fecho]",
+      "regra_formal": "nenhuma"
+    },
+    "memorando": {
+      "titulo": "Memorando",
+      "versao": "1.0.0",
+      "campos_obrigatorios_demo": [
+        "destinatario",
+        "assunto",
+        "texto"
+      ],
+      "campos_opcionais": [
+        "referencia",
+        "data"
+      ],
+      "modelo": "destinatario: [destinatario]\nassunto: [assunto]\ntexto: [texto]\nreferencia: [referencia]\ndata: [data]",
+      "regra_formal": "nenhuma"
+    },
+    "comunicacao_interna": {
+      "titulo": "Comunicação interna",
+      "versao": "1.0.0",
+      "campos_obrigatorios_demo": [
+        "destinatario",
+        "assunto",
+        "texto"
+      ],
+      "campos_opcionais": [
+        "data"
+      ],
+      "modelo": "destinatario: [destinatario]\nassunto: [assunto]\ntexto: [texto]\ndata: [data]",
+      "regra_formal": "nenhuma"
+    },
+    "email_institucional": {
+      "titulo": "E-mail institucional",
+      "versao": "1.0.0",
+      "campos_obrigatorios_demo": [
+        "destinatario",
+        "assunto",
+        "texto"
+      ],
+      "campos_opcionais": [
+        "anexos"
+      ],
+      "modelo": "destinatario: [destinatario]\nassunto: [assunto]\ntexto: [texto]\nanexos: [anexos]",
+      "regra_formal": "nenhuma"
+    },
+    "expediente_encaminhamento": {
+      "titulo": "Expediente de encaminhamento",
+      "versao": "1.0.0",
+      "campos_obrigatorios_demo": [
+        "destinatario",
+        "objeto",
+        "texto"
+      ],
+      "campos_opcionais": [
+        "referencia",
+        "anexos"
+      ],
+      "modelo": "destinatario: [destinatario]\nobjeto: [objeto]\ntexto: [texto]\nreferencia: [referencia]\nanexos: [anexos]",
+      "regra_formal": "nenhuma"
+    },
+    "informacao_policial": {
+      "titulo": "Informação policial",
+      "versao": "1.0.0",
+      "campos_obrigatorios_demo": [
+        "contexto",
+        "fontes",
+        "texto"
+      ],
+      "campos_opcionais": [
+        "pendencias"
+      ],
+      "modelo": "contexto: [contexto]\nfontes: [fontes]\ntexto: [texto]\npendencias: [pendencias]",
+      "regra_formal": "nenhuma"
+    },
+    "relatorio_administrativo": {
+      "titulo": "Relatório administrativo",
+      "versao": "1.0.0",
+      "campos_obrigatorios_demo": [
+        "contexto",
+        "texto"
+      ],
+      "campos_opcionais": [
+        "periodo",
+        "fontes"
+      ],
+      "modelo": "contexto: [contexto]\ntexto: [texto]\nperiodo: [periodo]\nfontes: [fontes]",
+      "regra_formal": "nenhuma"
+    },
+    "quesitos_periciais": {
+      "titulo": "Formulário de quesitos",
+      "versao": "1.0.0",
+      "campos_obrigatorios_demo": [
+        "objeto",
+        "texto"
+      ],
+      "campos_opcionais": [
+        "referencia"
+      ],
+      "modelo": "objeto: [objeto]\ntexto: [texto]\nreferencia: [referencia]",
+      "regra_formal": "nenhuma"
+    },
+    "relacao_anexos": {
+      "titulo": "Relação de anexos",
+      "versao": "1.0.0",
+      "campos_obrigatorios_demo": [
+        "texto"
+      ],
+      "campos_opcionais": [
+        "referencia"
+      ],
+      "modelo": "texto: [texto]\nreferencia: [referencia]",
+      "regra_formal": "nenhuma"
+    },
+    "indice_documental": {
+      "titulo": "Índice documental",
+      "versao": "1.0.0",
+      "campos_obrigatorios_demo": [
+        "texto"
+      ],
+      "campos_opcionais": [
+        "referencia"
+      ],
+      "modelo": "texto: [texto]\nreferencia: [referencia]",
+      "regra_formal": "nenhuma"
+    },
+    "revisao_documental": {
+      "titulo": "Revisão documental",
+      "versao": "1.0.0",
+      "campos_obrigatorios_demo": [
+        "texto"
+      ],
+      "campos_opcionais": [
+        "referencia"
+      ],
+      "modelo": "texto: [texto]\nreferencia: [referencia]",
+      "regra_formal": "nenhuma"
+    },
+    "historico_alteracoes": {
+      "titulo": "Histórico de alterações",
+      "versao": "1.0.0",
+      "campos_obrigatorios_demo": [
+        "versao",
+        "texto"
+      ],
+      "campos_opcionais": [
+        "referencia"
+      ],
+      "modelo": "versao: [versao]\ntexto: [texto]\nreferencia: [referencia]",
+      "regra_formal": "nenhuma"
+    },
+    "ficha_legislativa": {
+      "titulo": "Ficha legislativa",
+      "versao": "1.0.0",
+      "campos_obrigatorios_demo": [
+        "titulo",
+        "url",
+        "data_consulta"
+      ],
+      "campos_opcionais": [
+        "dispositivo",
+        "vigencia"
+      ],
+      "modelo": "titulo: [titulo]\nurl: [url]\ndata_consulta: [data_consulta]\ndispositivo: [dispositivo]\nvigencia: [vigencia]",
+      "regra_formal": "nenhuma"
+    },
+    "ficha_jurisprudencial": {
+      "titulo": "Ficha jurisprudencial",
+      "versao": "1.0.0",
+      "campos_obrigatorios_demo": [
+        "titulo",
+        "url",
+        "data_consulta"
+      ],
+      "campos_opcionais": [
+        "orgao",
+        "processo",
+        "data_julgamento"
+      ],
+      "modelo": "titulo: [titulo]\nurl: [url]\ndata_consulta: [data_consulta]\norgao: [orgao]\nprocesso: [processo]\ndata_julgamento: [data_julgamento]",
+      "regra_formal": "nenhuma"
+    }
+  }
+}
