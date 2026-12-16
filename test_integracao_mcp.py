@@ -6,6 +6,8 @@ try:
 except ImportError:
     mcp = None
 
+NOMES={'listar_catalogo_demo','validar_oficio_demo','comparar_textos_demo','ordenar_datas_demo','conferir_trecho_demo','conferir_referencia_demo','detectar_padrao_demo','formatar_oficio_demo','consolidar_verificacoes_demo'}
+
 @unittest.skipIf(mcp is None, 'SDK MCP não instalado')
 class Integracao(unittest.TestCase):
     def carregar(self, ativo):
@@ -32,14 +34,19 @@ class Integracao(unittest.TestCase):
     def test_ativo_catalogo_e_rotas(self):
         with TestClient(self.carregar(True).app) as client:
             tools=self.rpc(client,'tools/list')['result']['tools']; byname={t['name']:t for t in tools}
-            self.assertEqual(set(byname),{'listar_modelos','consultar_modelo','demonstrar_motor_v31'})
-            demo=byname['demonstrar_motor_v31']; self.assertEqual(set(demo['inputSchema']['properties']),{'operacao','variacao'})
-            for key,val in [('readOnlyHint',True),('openWorldHint',False),('destructiveHint',False)]:self.assertEqual(demo['annotations'][key],val)
-            for op in ['catalogo','validar','comparar','cronologia','rastrear','referencias','privacidade','renderizar','relatorio']:
-                result=self.rpc(client,'tools/call',{'name':'demonstrar_motor_v31','arguments':{'operacao':op,'variacao':'padrao'}})['result'];self.assertFalse(result.get('isError',False),str(result))
-            result=self.rpc(client,'tools/call',{'name':'consultar_modelo','arguments':{'tipo':'oficio'}})['result'];self.assertFalse(result.get('isError',False),str(result))
-            result=self.rpc(client,'tools/call',{'name':'demonstrar_motor_v31','arguments':{'operacao':'inexistente'}});self.assertTrue('error' in result or result.get('result',{}).get('isError',False))
+            self.assertEqual(set(byname),NOMES|{'listar_modelos','consultar_modelo'})
+            for name in NOMES:
+                tool=byname[name]
+                self.assertEqual(set(tool['inputSchema'].get('properties',{})),set() if name=='listar_catalogo_demo' else {'variacao'})
+                for k,v in [('readOnlyHint',True),('openWorldHint',False),('destructiveHint',False)]: self.assertEqual(tool['annotations'][k],v)
+                for args in ([{}] if name=='listar_catalogo_demo' else [{'variacao':'padrao'},{'variacao':'limite'}]):
+                    result=self.rpc(client,'tools/call',{'name':name,'arguments':args})['result']
+                    self.assertFalse(result.get('isError',False),str(result))
+            for name,args in [('listar_modelos',{}),('consultar_modelo',{'tipo':'oficio'})]:
+                result=self.rpc(client,'tools/call',{'name':name,'arguments':args})['result'];self.assertFalse(result.get('isError',False))
+            for name,args in [('validar_oficio_demo',{'variacao':'inexistente'}),('demonstrar_motor_v31',{'operacao':'catalogo'})]:
+                result=self.rpc(client,'tools/call',{'name':name,'arguments':args})
+                self.assertTrue('error' in result or result.get('result',{}).get('isError',False))
             for url in ['/','/suporte','/privacidade','/termos','/style.css','/health']:
                 self.assertEqual(client.get(url).status_code,200)
-
 if __name__=='__main__': unittest.main()
