@@ -1,27 +1,47 @@
 import unittest
-from violence_demo_v31.adapter import demonstrar_motor_v31 as demo, registrar_demonstracao, fixtures
+import inspect
+from violence_demo_v31 import adapter as a
 class AdapterTests(unittest.TestCase):
-    def test_all_cases(self):
-        for variant in ('padrao','limite'):
-            for op in fixtures(variant):
-                with self.subTest(op=op,variant=variant):
-                    out=demo(op,variant); self.assertEqual(out['operacao'],op); self.assertEqual(out['versao_motor'],'3.1.0')
-    def test_catalog(self): self.assertEqual(len(demo('catalogo')['resultado']['modelos']),18)
-    def test_missing(self): self.assertIn('destinatario',demo('validar','limite')['resultado']['campos_faltantes'])
-    def test_compare(self): self.assertFalse(demo('comparar')['resultado']['identicos']); self.assertTrue(demo('comparar','limite')['resultado']['identicos'])
-    def test_chronology(self): self.assertEqual(len(demo('cronologia','limite')['resultado']['sem_data']),1)
-    def test_trace(self): self.assertFalse(demo('rastrear','limite')['resultado']['referencias'][0]['correspondencia_literal'])
-    def test_reference(self): self.assertFalse(demo('referencias')['resultado']['referencias'][0]['verificacao_online'])
-    def test_privacy(self): self.assertEqual(demo('privacidade','limite')['resultado']['padroes_detectados']['possivel_email'],1)
-    def test_render(self): self.assertIn('[NÃO INFORMADO]',demo('renderizar','limite')['resultado']['texto'])
+    def test_catalog(self):
+        self.assertEqual(len(a.listar_catalogo_demo()['resultado']['modelos']),18)
+    def test_variants(self):
+        for fn in a.FERRAMENTAS[1:]:
+            for v in ('padrao','limite'):
+                with self.subTest(fn=fn.__name__,v=v):
+                    out=fn(v); self.assertEqual(out['variacao'],v); self.assertEqual(out['versao_motor'],'3.1.0')
+    def test_missing(self):
+        self.assertTrue(a.validar_oficio_demo()['resultado']['estrutura_demo_completa'])
+        self.assertIn('destinatario',a.validar_oficio_demo('limite')['resultado']['campos_faltantes'])
+    def test_compare(self):
+        self.assertFalse(a.comparar_textos_demo()['resultado']['identicos'])
+        self.assertTrue(a.comparar_textos_demo('limite')['resultado']['identicos'])
+    def test_chronology(self): self.assertEqual(len(a.ordenar_datas_demo('limite')['resultado']['sem_data']),1)
+    def test_trace(self): self.assertFalse(a.conferir_trecho_demo('limite')['resultado']['referencias'][0]['correspondencia_literal'])
+    def test_reference(self):
+        result=a.conferir_referencia_demo('limite')['resultado']['referencias'][0]
+        self.assertFalse(result['verificacao_online']); self.assertTrue(result['avisos'])
+    def test_privacy(self): self.assertEqual(a.detectar_padrao_demo('limite')['resultado']['padroes_detectados']['possivel_email'],1)
+    def test_render(self): self.assertIn('[NÃO INFORMADO]',a.formatar_oficio_demo('limite')['resultado']['texto'])
+    def test_report(self):
+        out=a.consolidar_verificacoes_demo('limite')['resultado']
+        self.assertEqual([x['operacao'] for x in out['etapas']],['validar','comparar','cronologia','rastrear'])
+        self.assertTrue(out['validacao_humana_pendente'])
     def test_unknown(self):
-        with self.assertRaises(ValueError): demo('outro')
-        with self.assertRaises(ValueError): demo('catalogo','outro')
+        for fn in a.FERRAMENTAS[1:]:
+            with self.assertRaises(ValueError): fn('outro')
     def test_no_free_input(self):
-        with self.assertRaises(TypeError): demo('catalogo',texto='não permitido')
+        for fn in a.FERRAMENTAS:
+            with self.assertRaises(TypeError): fn(texto='não permitido')
     def test_registration_contract(self):
         class Fake:
-            def add_tool(self,fn,**kw): self.fn=fn; self.kw=kw
-        f=Fake(); registrar_demonstracao(f,lambda **kw:kw)
-        self.assertIs(f.fn,demo); self.assertEqual(f.kw['annotations'],dict(readOnlyHint=True,destructiveHint=False,openWorldHint=False,idempotentHint=True))
+            def __init__(self): self.tools=[]
+            def add_tool(self,fn,**kw): self.tools.append((fn,kw))
+        f=Fake(); a.registrar_demonstracao(f,lambda **kw:kw)
+        self.assertEqual(len(f.tools),9)
+        self.assertEqual(len({fn.__name__ for fn,kw in f.tools}),9)
+        for fn,kw in f.tools:
+            self.assertTrue(fn.__doc__)
+            self.assertEqual(set(inspect.signature(fn).parameters),set() if fn is a.listar_catalogo_demo else {'variacao'})
+            self.assertEqual(kw['annotations'],dict(readOnlyHint=True,destructiveHint=False,openWorldHint=False,idempotentHint=True))
+        self.assertFalse(hasattr(a,'demonstrar_motor_v31'))
 if __name__=='__main__': unittest.main()

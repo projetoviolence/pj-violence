@@ -1,7 +1,7 @@
 name: VIOLENCE 3.1 - Avaliacao
 on:
   push:
-    branches: [avaliacao-v31]
+    branches: [avaliacao-v31, correcao-mcp-v31]
   workflow_dispatch:
 permissions:
   contents: read
