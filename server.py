@@ -33,6 +33,11 @@ if os.environ.get("VIOLENCE_ENABLE_DEMO_V31") == "1":
     from violence_demo_v31.adapter import registrar_demonstracao
     registrar_demonstracao(mcp)
 
+# Candidato 4.0: utilidades de estruturas vazias, desativadas por padrão.
+if os.environ.get("VIOLENCE_ENABLE_ESTRUTURAS_V4") == "1":
+    from violence_demo_v31.estruturas_v4 import registrar_estruturas
+    registrar_estruturas(mcp)
+
 async def pagina(request):
     nomes = {"/": "index.html", "/suporte": "suporte.html", "/privacidade": "privacidade.html", "/termos": "termos.html", "/style.css": "style.css"}
     nome = nomes[request.url.path]
